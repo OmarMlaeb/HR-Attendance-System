@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Enroll</title></head>
+<body>
+  <h2>Enroll Employee</h2>
+  <img src="/video" style="width:720px; border:1px solid #ccc; border-radius:8px;" />
+  <p id="liveStatus"></p>
+
+  <script>
+  async function pollStatus() {
+    const r = await fetch("/status");
+    const s = await r.json();
+    document.getElementById("liveStatus").innerText =
+      `${s.mode}: ${s.message}`;
+  }
+  setInterval(pollStatus, 500);
+  pollStatus();
+  </script>
+  <p><a href="/">Home</a></p>
+
+  <form method="post" action="/enroll">
+    <label>Employee No (HR):</label><br>
+    <input name="employee_no" required><br><br>
+
+    <label>Full Name:</label><br>
+    <input name="full_name"><br><br>
+
+    <label>Department:</label><br>
+    <input name="department"><br><br>
+
+    <button type="submit">Start Camera Enrollment</button>
+  </form>
+
+  {% if result %}
+    <hr>
+    <h3>{{ "Success" if result.ok else "Failed" }}</h3>
+    <p>{{ result.msg }}</p>
+    {% if result.meta %}
+      <pre>{{ result.meta }}</pre>
+    {% endif %}
+  {% endif %}
+</body>
+</html>

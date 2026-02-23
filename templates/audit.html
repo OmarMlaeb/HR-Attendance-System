@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Audit</title></head>
+<body>
+  <h2>Audit Log (Last 50)</h2>
+  <p><a href="/">Home</a></p>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr><th>Time</th><th>Type</th><th>Employee</th><th>Confidence</th><th>Snapshot</th></tr>
+    </thead>
+    <tbody>
+      {% for x in items %}
+      <tr>
+        <td>{{ x.timestamp }}</td>
+        <td>{{ x.event_type }}</td>
+        <td>{{ x.employee_no }}</td>
+        <td>{{ x.confidence }}</td>
+        <td>{{ x.snapshot_path }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

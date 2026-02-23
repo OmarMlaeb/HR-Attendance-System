@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Dashboard</title></head>
+<body>
+  <h2>Dashboard (Today)</h2>
+  <p><a href="/">Home</a></p>
+
+  <ul>
+    <li>Total: {{ stats.total }}</li>
+    <li>On Time: {{ stats.on_time }}</li>
+    <li>Late: {{ stats.late }}</li>
+    <li>Checked Out: {{ stats.checked_out }}</li>
+  </ul>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Employee No</th><th>Name</th><th>Dept</th><th>Date</th>
+        <th>Check-in</th><th>Check-out</th><th>Status</th><th>Confidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.employee_no }}</td>
+        <td>{{ r.full_name }}</td>
+        <td>{{ r.department }}</td>
+        <td>{{ r.date }}</td>
+        <td>{{ r.check_in }}</td>
+        <td>{{ r.check_out }}</td>
+        <td>{{ r.status }}</td>
+        <td>{{ r.confidence }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

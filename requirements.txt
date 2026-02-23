@@ -1,0 +1,18 @@
+# Core numeric stack (keep NumPy 1.x to avoid ONNX Runtime ABI issues)
+numpy==1.26.4
+
+# Face recognition (InsightFace + ONNX)
+onnxruntime-silicon==1.16.3
+insightface==0.7.3
+
+# OpenCV: pin to a version that DOES NOT force NumPy>=2
+opencv-python-headless==4.10.0.84
+
+# Web dashboard (local)
+fastapi==0.129.0
+uvicorn==0.41.0
+Jinja2==3.1.6
+python-multipart==0.0.22
+
+# CSV/reporting convenience
+pandas==2.2.2
